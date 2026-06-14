@@ -1,0 +1,218 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #2C1A0E;
+    --sienna:    #6B3F1F;
+    --gold:      #A0713A;
+    --parchment: #C8A97A;
+    --ivory:     #F5EDD8;
+    --cream:     #FAF5EB;
+    --shadow:    rgba(44, 26, 14, 0.18);
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'Lora', Georgia, serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.5rem;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .register-card {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 520px;
+    background: var(--ivory);
+    border: 1px solid rgba(160,113,58,0.3);
+    border-top: 4px solid var(--gold);
+    box-shadow: 4px 8px 28px var(--shadow);
+    padding: 2.75rem 2.5rem;
+  }
+
+  .register-ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1rem;
+    letter-spacing: 0.6em;
+    margin-bottom: 1rem;
+    user-select: none;
+  }
+
+  .register-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+
+  .register-sub {
+    text-align: center;
+    font-style: italic;
+    color: var(--sienna);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+  }
+
+  .header-rule {
+    display: flex; align-items: center; justify-content: center;
+    gap: 1rem; margin: 0 auto 2rem; max-width: 280px;
+  }
+  .header-rule::before,
+  .header-rule::after { content: ''; flex: 1; height: 1px; background: var(--parchment); }
+  .header-rule span { color: var(--gold); font-size: 0.9rem; letter-spacing: 0.4em; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+
+  .form-group { margin-bottom: 1.4rem; }
+
+  .form-group label {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input {
+    width: 100%;
+    background: var(--cream);
+    border: 1px solid rgba(160,113,58,0.4);
+    border-radius: 0;
+    padding: 0.85rem 1rem;
+    font-family: 'Lora', serif;
+    font-size: 0.975rem;
+    color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .form-group input::placeholder { color: rgba(91,58,34,0.45); font-style: italic; }
+
+  .form-group input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(160,113,58,0.15);
+  }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--ink);
+    color: var(--ivory);
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 1px solid var(--gold);
+    padding: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+  .btn-submit:hover { background: var(--sienna); }
+
+  .register-footer {
+    text-align: center;
+    margin-top: 1.75rem;
+    font-size: 0.85rem;
+    color: var(--sienna);
+  }
+  .register-footer a {
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid var(--parchment);
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .register-footer a:hover { color: var(--sienna); border-color: var(--sienna); }
+
+  .back-home {
+    display: block;
+    text-align: center;
+    margin-top: 1.25rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--parchment);
+    text-decoration: none;
+  }
+  .back-home:hover { color: var(--gold); }
+</style>
+
+<div class="register-card">
+  <div class="register-ornament">✦ ✦ ✦</div>
+  <h1>Регистрация</h1>
+  <p class="register-sub">Классическая Библиотека</p>
+  <div class="header-rule"><span>❧</span></div>
+
+  <form method="post">
+    {% csrf_token %}
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="first_name_html">Имя</label>
+        <input type="text" id="first_name_html" name="first_name_html" placeholder="Ваше имя" autocomplete="given-name">
+      </div>
+      <div class="form-group">
+        <label for="last_name_html">Фамилия</label>
+        <input type="text" id="last_name_html" name="last_name_html" placeholder="Ваша фамилия" autocomplete="family-name">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="username_html">Имя пользователя</label>
+      <input type="text" id="username_html" name="username_html" placeholder="Придумайте логин" autocomplete="username">
+    </div>
+
+    <div class="form-group">
+      <label for="email_html">Email</label>
+      <input type="email" id="email_html" name="email_html" placeholder="example@mail.com" autocomplete="email">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="password_html">Пароль</label>
+        <input type="password" id="password_html" name="password_html" placeholder="Введите пароль" autocomplete="new-password">
+      </div>
+      <div class="form-group">
+        <label for="password_confirm_html">Подтверждение</label>
+        <input type="password" id="password_confirm_html" name="password_confirm_html" placeholder="Повторите пароль" autocomplete="new-password">
+      </div>
+    </div>
+
+    <button type="submit" class="btn-submit">Зарегистрироваться</button>
+  </form>
+
+  <p class="register-footer">Уже есть аккаунт? <a href="{% url 'sign_in' %}">Войти</a></p>
+  <a href="{% url 'home_page' %}" class="back-home">← На главную</a>
+</div>
+
+{% endblock %}

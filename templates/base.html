@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Классическая Библиотека{% endblock %}</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #2C1A0E;
+    --sienna:    #6B3F1F;
+    --gold:      #A0713A;
+    --parchment: #C8A97A;
+    --ivory:     #F5EDD8;
+    --cream:     #FAF5EB;
+    --shadow:    rgba(44, 26, 14, 0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'Lora', Georgia, serif;
+    line-height: 1.75;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  main { flex: 1; position: relative; z-index: 1; }
+
+  /* ══ ОБЩИЕ КНОПКИ ══ */
+  .btn-primary {
+    display: inline-block; background: var(--parchment); color: var(--ink);
+    font-family: 'Playfair Display', serif; font-size: 0.85rem;
+    letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none;
+    padding: 0.75rem 2rem; border: 1px solid var(--gold);
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold); color: var(--ivory); }
+
+  .btn-secondary {
+    display: inline-block; background: transparent; color: var(--parchment);
+    font-family: 'Playfair Display', serif; font-size: 0.85rem;
+    letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none;
+    padding: 0.75rem 2rem; border: 1px solid rgba(200,169,122,0.6);
+    transition: background 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(200,169,122,0.15); }
+
+  .btn-dark {
+    display: inline-block; background: var(--ink); color: var(--ivory);
+    font-family: 'Playfair Display', serif; font-size: 0.85rem;
+    letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none;
+    padding: 0.75rem 2rem; border: 1px solid var(--gold);
+    transition: background 0.2s;
+  }
+  .btn-dark:hover { background: var(--sienna); }
+
+  /* ══ FOOTER ══ */
+  footer {
+    background: var(--ink); color: var(--parchment);
+    text-align: center; padding: 2.5rem 1.5rem;
+    font-size: 0.82rem; letter-spacing: 0.07em;
+    position: relative; z-index: 1;
+  }
+  .footer-ornament { font-size: 1rem; letter-spacing: 0.6em; display: block; margin-bottom: 0.75rem; opacity: 0.45; }
+  .footer-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .footer-links a { color: var(--parchment); text-decoration: none; opacity: 0.7; font-size: 0.8rem; transition: opacity 0.2s; }
+  .footer-links a:hover { opacity: 1; }
+
+</style>
+
+{% block extra_style %}<style></style>{% endblock %}
+</head>
+<body>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  <span class="footer-ornament">❧ ✦ ❧</span>
+  <div class="footer-links">
+    <a href="{% url 'home_page' %}#catalog">Каталог</a>
+    <a href="{% url 'home_page' %}#authors">Авторы</a>
+    <a href="{% url 'home_page' %}#genres">Жанры</a>
+    <a href="{% url 'home_page' %}#about">О нас</a>
+    <a href="#">Политика конфиденциальности</a>
+  </div>
+  &copy; 2024 &nbsp;·&nbsp; Классическая Библиотека &nbsp;·&nbsp; Все права защищены
+</footer>
+
+</body>
+</html>
